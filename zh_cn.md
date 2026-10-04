@@ -9,6 +9,7 @@ JEI Tag Groups 是一个客户端模组，需要安装 JEI。配置文件位于�
 `config/jei_tag_groups/`
 
 每个 JSON 文件包含一条折叠规则。不需要某条规则时，删除对应的 JSON 文件，然后按 `F3+T` 或重启客户端。
+物品组只有在至少匹配到两个物品时才会折叠；只匹配到一个物品时会直接保留原物品。
 
 在 JEI 中：
 
@@ -24,7 +25,7 @@ JEI Tag Groups 是一个客户端模组，需要安装 JEI。配置文件位于�
 
 ### 物品规则
 
-物品规则必须在 `tag`、`item`、`items`、`item_name_contains` 中选择一个。`icon` 是折叠后显示的代表物品，`border_color` 是 `#RRGGBB` 格式的六位十六进制颜色。
+物品规则必须在 `tag`、`item`、`items`、`item_name_contains`、`item_class` 中选择一个。`icon` 是折叠后显示的代表物品，`border_color` 是 `#RRGGBB` 格式的六位十六进制颜色。
 
 匹配一个物品 ID。`item` 为兼容旧配置保留，作用等同于只有一个元素的 `items` 数组：
 
@@ -78,6 +79,18 @@ JEI Tag Groups 是一个客户端模组，需要安装 JEI。配置文件位于�
 }
 ```
 
+按照 Java 物品类匹配。物品本身是该类或其子类时都会匹配，配置的类必须继承 `net.minecraft.world.item.Item`：
+
+```json
+{
+  "description": "折叠所有刷怪蛋",
+  "type": "item",
+  "item_class": "net.minecraft.world.item.SpawnEggItem",
+  "icon": "minecraft:pig_spawn_egg",
+  "border_color": "#55AA55"
+}
+```
+
 切换到英文时，应将匹配文本改为英文，例如 `Spawn Egg`。
 
 ### 显示名称和 Tooltip
@@ -88,7 +101,7 @@ JEI Tag Groups 是一个客户端模组，需要安装 JEI。配置文件位于�
 {
   "description": "折叠所有刷怪蛋",
   "type": "item",
-  "item_name_contains": "刷怪蛋",
+  "item_class": "net.minecraft.world.item.SpawnEggItem",
   "icon": "minecraft:pig_spawn_egg",
   "display_name": "jei_tag_groups.example.spawn_eggs.name",
   "tooltip": [
